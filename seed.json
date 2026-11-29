@@ -168,6 +168,26 @@
   "active": true
  },
  {
+  "id": "s1",
+  "page": "sneakers",
+  "nameAr": "سنيكرز أبيض كلاسيك",
+  "nameEn": "Classic White Sneaker",
+  "color": "أبيض",
+  "img": "w1.jpg",
+  "price": 649,
+  "oldPrice": 749,
+  "stock": 30,
+  "kind": "W",
+  "sizes": [
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
   "id": "a1",
   "page": "accessories",
   "nameAr": "ورنيش جلد",
