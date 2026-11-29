@@ -1,6 +1,6 @@
 let cart=JSON.parse(localStorage.rimal||'[]');const $=s=>document.querySelector(s),SHIP=0;
 const save=()=>{localStorage.rimal=JSON.stringify(cart);render()};
-document.querySelectorAll('.sizes').forEach(g=>g.addEventListener('click',e=>{if(e.target.classList.contains('sz')){g.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));e.target.classList.add('on')}}));
+document.addEventListener('click',e=>{const t=e.target;if(t.classList&&t.classList.contains('sz')){t.parentNode.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));t.classList.add('on')}});
 function addItem(b){const c=b.closest('.card'),s=c.querySelector('.sz.on').textContent,k=c.dataset.id+'|'+s,f=cart.find(x=>x.k==k);
 f?f.q++:cart.push({k,name:c.dataset.name,s,p:+c.dataset.price,img:c.dataset.img,q:1});save();openCart()}
 function chg(k,d){const f=cart.find(x=>x.k==k);f.q+=d;cart=cart.filter(x=>x.q>0);save()}
