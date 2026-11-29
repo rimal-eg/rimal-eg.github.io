@@ -53,3 +53,5 @@ footer{background:var(--ink);color:#cfc3ac;display:grid;grid-template-columns:1.
 .cat img[src*=logo]{object-fit:contain;background:#14110d;padding:18%}
 .soonbox{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--sand)}.soonbox h3{font-size:26px;margin-bottom:8px}.soonbox p{margin-bottom:18px}.soonbox .go{max-width:260px;margin:auto}
 .ph{background:#fff}.ph img{object-fit:contain}.ph img[src*=k-derby],.ph img[src*=o-boot-foot]{object-fit:cover}
+
+.wab{position:fixed;left:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#111;color:#e9dcc6;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:30;border:2px solid #b88a55;transition:transform .2s}.wab:hover{transform:scale(1.07)}
