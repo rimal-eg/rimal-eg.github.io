@@ -10,7 +10,7 @@ try{
  document.querySelectorAll('.card').forEach(c=>{const p=P[c.dataset.id];if(!p)return;
   if(p.active===false){c.remove();return}
   c.dataset.price=p.price;c.querySelector('.pr').innerHTML=(p.oldPrice?'<s>'+Number(p.oldPrice).toLocaleString('en-US')+'</s> ':'')+Number(p.price).toLocaleString('en-US')+' ج.م';
-  if(p.img){c.dataset.img=p.img;c.querySelector('.ph img').src=p.img}
+  if(p.img){const im=String(p.img).replace(/^img\//,'');c.dataset.img=im;c.querySelector('.ph img').src=im}
   if(p.stock<=0){const b=c.querySelector('.add');b.disabled=true;b.textContent='خلص';b.style.opacity=.5}
   else if(p.stock<=5){c.querySelector('.col').insertAdjacentHTML('afterend',`<p class="col" style="color:#a33">متبقي ${p.stock} بس</p>`)}});
 }catch(e){console.warn(e)}
