@@ -14,7 +14,6 @@ function closeAll(){['#cart','#co','#nt','#ov'].forEach(s=>$(s).classList.remove
 function place(e){e.preventDefault();const d=new FormData($('#f')),
 t=`طلب جديد من RIMAL%0Aالاسم: ${d.get('n')}%0Aالموبايل: ${d.get('p')}%0Aالمحافظة: ${d.get('g')}%0Aالعنوان: ${d.get('a')}%0A%0A`+cart.map(x=>`${x.name} (مقاس ${x.s}) × ${x.q}`).join('%0A')+`%0Aالإجمالي: ${total()} ج.م (كاش عند الاستلام)`;
 window.open(`https://wa.me/${WA}?text=${t}`,'_blank');if(window.saveOrder)window.saveOrder({name:d.get('n'),phone:d.get('p'),gov:d.get('g'),addr:d.get('a'),items:cart.map(x=>({id:x.k.split('|')[0],name:x.name,size:x.s,q:x.q,price:x.p})),total:total()});cart=[];localStorage.rimal='[]';render();$('#f').hidden=true;$('#ok').hidden=false;return false}
-fetch('batch.json?'+Date.now()).then(r=>r.json()).then(b=>{const left=Math.max(0,b.total-b.ordered);$('#bl').textContent=left?`متبقي ${left} من ${b.total}`:'الدفعة الأولى خلصت';$('#bm').style.width=(left/b.total*100)+'%'}).catch(()=>{document.querySelector('.batch').hidden=true});
 let nm='';function openNotify(m){nm=m;closeAll();$('#nm').textContent='الموديل: '+m;$('#nt').classList.add('on');$('#ov').classList.add('on')}
 function notify(e){e.preventDefault();const d=new FormData($('#nf'));window.open(`https://wa.me/${WA}?text=${encodeURIComponent('ابلغوني لما ينزل: '+nm+'\nالاسم: '+d.get('n')+'\nالموبايل: '+d.get('p'))}`,'_blank');closeAll();return false}
 render();

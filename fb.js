@@ -14,6 +14,5 @@ try{
   if(p.stock<=0){const b=c.querySelector('.add');b.disabled=true;b.textContent='خلص';b.style.opacity=.5}
   else if(p.stock<=5){c.querySelector('.col').insertAdjacentHTML('afterend',`<p class="col" style="color:#a33">متبقي ${p.stock} بس</p>`)}});
 }catch(e){console.warn(e)}
-try{const b=(await getDoc(doc(db,'meta','batch'))).data();if(b){const left=Math.max(0,b.total-b.ordered);document.querySelector('.batch').hidden=false;$('#bl').textContent=left?`متبقي ${left} من ${b.total}`:'الدفعة الأولى خلصت';$('#bm').style.width=(left/b.total*100)+'%'}}catch(e){}
 window.saveOrder=o=>addDoc(collection(db,'orders'),{...o,status:'new',createdAt:serverTimestamp()}).catch(console.warn);
 }
