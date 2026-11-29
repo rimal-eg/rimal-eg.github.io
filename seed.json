@@ -188,6 +188,26 @@
   "active": true
  },
  {
+  "id": "s2",
+  "page": "sneakers",
+  "nameAr": "سنيكرز بني كلاسيك",
+  "nameEn": "Classic Brown Sneaker",
+  "color": "بني",
+  "img": "w3.jpg",
+  "price": 649,
+  "oldPrice": 749,
+  "stock": 30,
+  "kind": "W",
+  "sizes": [
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
   "id": "a1",
   "page": "accessories",
   "nameAr": "ورنيش جلد",
