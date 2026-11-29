@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RIMAL · لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="favicon-64.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:#faf6ee;color:#111}
+header{background:#111;color:#e9dcc6;padding:12px 4vw;display:flex;justify-content:space-between;align-items:center}header img{height:40px;border-radius:5px;margin-left:10px;vertical-align:middle}
+main{max-width:980px;margin:auto;padding:18px 4vw 60px}.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:10px;border:1px solid #cdb994;background:#fff;font:600 15px Cairo;cursor:pointer}.tabs button.on{background:#111;color:#fff}
+.card{background:#fff;border:1px solid #eadfca;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:90px 1fr;gap:12px}.card img{width:90px;height:110px;object-fit:cover;background:#e9dcc6}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:end}label{font-size:12px;color:#6a5a44;display:block}input,select{padding:8px;border:1px solid #cdb994;font:15px Cairo;width:110px;background:#faf6ee}input[type=text],input[type=email],input[type=password]{width:100%}
+button.b{background:#b88a55;color:#fff;border:0;padding:9px 16px;font:600 14px Cairo;cursor:pointer}button.d{background:#111}.box{background:#fff;border:1px solid #eadfca;padding:18px;max-width:380px;margin:60px auto}.box input{margin-bottom:10px}
+.o{background:#fff;border:1px solid #eadfca;padding:12px;margin-bottom:10px;font-size:14px}.tag{display:inline-block;padding:1px 10px;background:#e9dcc6;font-size:12px}.ok{background:#cfe8cf}.no{background:#f0cccc}
+#msg{position:fixed;bottom:14px;left:14px;background:#111;color:#fff;padding:10px 16px;display:none}
+</style></head><body>
+<div id="setup" class="box" hidden><b>لوحة التحكم لسه متوصلتش بقاعدة البيانات.</b><p>هتشتغل بعد ما نكمل إعداد Firebase.</p></div>
+<div id="login" class="box" hidden><h3>دخول المالك</h3><input id="em" type="email" placeholder="الإيميل" autocomplete="username"><input id="pw" type="password" placeholder="الباسورد" autocomplete="current-password"><button class="b" id="lb" style="width:100%">دخول</button><p id="le" style="color:#a33;font-size:13px"></p></div>
+<div id="app" hidden><header><span><img src="logo.png" alt="">لوحة تحكم RIMAL</span><button class="b d" id="out">خروج</button></header>
+<main><div class="tabs"><button data-t="products" class="on">المنتجات</button><button data-t="batch">الدفعة الأولى</button><button data-t="orders">الأوردرات</button></div>
+<section id="products"></section><section id="batch" hidden></section><section id="orders" hidden></section></main></div><div id="msg"></div>
+<script type="module">
+import {firebaseConfig,ADMIN_EMAIL} from './firebase-config.js';
+const $=s=>document.querySelector(s),toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2200)};
+if(!firebaseConfig.apiKey){$('#setup').hidden=false}else{
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+const {initializeApp}=await import(V+'firebase-app.js');
+const {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}=await import(V+'firebase-auth.js');
+const {getFirestore,collection,getDocs,doc,getDoc,setDoc,updateDoc,query,orderBy,writeBatch,increment}=await import(V+'firebase-firestore.js');
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+$('#login').hidden=false;
+$('#lb').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)}catch(e){$('#le').textContent='الإيميل أو الباسورد غلط'}};
+$('#out').onclick=()=>signOut(auth);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['products','batch','orders'].forEach(t=>$('#'+t).hidden=t!=b.dataset.t)});
+onAuthStateChanged(auth,u=>{const ok=u&&u.email===ADMIN_EMAIL;$('#login').hidden=!!ok;$('#app').hidden=!ok;if(u&&!ok){signOut(auth);$('#le').textContent='الحساب ده مش مصرح له'}if(ok)load()});
+function shrink(file,max=900,q=.78){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};i.src=URL.createObjectURL(file)})}
+async function load(){
+ let ps=(await getDocs(collection(db,'products'))).docs.map(d=>d.data());
+ if(!ps.length){const seed=await (await fetch('seed.json')).json();for(const p of seed)await setDoc(doc(db,'products',p.id),p);ps=seed;toast('تم تحميل المنتجات الأساسية')}
+ const el=$('#products');el.innerHTML='';
+ ps.sort((a,b)=>a.id.localeCompare(b.id)).forEach(p=>{const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<img src="${p.img}" alt=""><div><b>${p.nameAr}</b> <small>${p.nameEn}</small><div class="f"><div><label>السعر (ج.م)</label><input type="number" min="0" value="${p.price}" class="pr"></div><div><label>المخزون</label><input type="number" min="0" value="${p.stock}" class="st"></div><div><label>ظاهر في الموقع</label><select class="ac"><option value="1">نعم</option><option value="0"${p.active===false?' selected':''}>لا</option></select></div><div><label>صورة جديدة</label><input type="file" accept="image/*" class="im" style="width:150px"></div><button class="b sv">حفظ</button></div></div>`;
+  d.querySelector('.sv').onclick=async()=>{const f=d.querySelector('.im').files[0],u={price:+d.querySelector('.pr').value,stock:+d.querySelector('.st').value,active:d.querySelector('.ac').value=='1'};if(f)u.img=await shrink(f);await updateDoc(doc(db,'products',p.id),u);if(u.img)d.querySelector('img').src=u.img;toast('تم الحفظ ✓')};el.append(d)});
+ const b=(await getDoc(doc(db,'meta','batch'))).data()||{total:30,ordered:0};
+ $('#batch').innerHTML=`<div class="card" style="grid-template-columns:1fr"><div><b>عداد الدفعة الأولى</b><p>المتبقي دلوقتي: <b>${Math.max(0,b.total-b.ordered)}</b></p><div class="f"><div><label>إجمالي الدفعة</label><input id="bt" type="number" value="${b.total}"></div><div><label>اتباع (متأكد)</label><input id="bo" type="number" value="${b.ordered}"></div><button class="b" id="bs">حفظ</button></div><p style="font-size:13px;color:#6a5a44">بينقص تلقائي لما تضغط "تأكيد" على أوردر حقيقي. تقدر تعدله بإيدك هنا.</p></div></div>`;
+ $('#bs').onclick=async()=>{await setDoc(doc(db,'meta','batch'),{total:+$('#bt').value,ordered:+$('#bo').value});toast('تم الحفظ ✓');load()};
+ const os=(await getDocs(query(collection(db,'orders'),orderBy('createdAt','desc')))).docs;
+ $('#orders').innerHTML=os.length?'':'<p>مفيش أوردرات لسه.</p>';
+ os.forEach(s=>{const o=s.data(),d=document.createElement('div');d.className='o';const st={new:'جديد',confirmed:'مؤكد',cancelled:'ملغي'}[o.status];
+  d.innerHTML=`<b>${o.name}</b> · <a href="tel:${o.phone}">${o.phone}</a> <span class="tag ${o.status=='confirmed'?'ok':o.status=='cancelled'?'no':''}">${st}</span><br>${o.gov} - ${o.addr}<br>${o.items.map(i=>`${i.name} (${i.size}) × ${i.q}`).join('، ')}<br><b>${o.total} ج.م كاش</b> ${o.status=='new'?'<br><button class="b cf">تأكيد</button> <button class="b d cx">إلغاء</button>':''}`;
+  if(o.status=='new'){d.querySelector('.cf').onclick=async()=>{const w=writeBatch(db);w.update(doc(db,'orders',s.id),{status:'confirmed'});let pairs=0;for(const i of o.items){const p=ps.find(x=>x.id==i.id);w.update(doc(db,'products',i.id),{stock:increment(-i.q)});if(p&&p.kind=='S')pairs+=i.q}if(pairs)w.set(doc(db,'meta','batch'),{ordered:increment(pairs)},{merge:true});await w.commit();toast('تم التأكيد ✓');load()};d.querySelector('.cx').onclick=async()=>{await updateDoc(doc(db,'orders',s.id),{status:'cancelled'});load()}}
+  $('#orders').append(d)})}}
+</script></body></html>

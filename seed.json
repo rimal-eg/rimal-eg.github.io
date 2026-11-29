@@ -1,0 +1,212 @@
+[
+ {
+  "id": "c1",
+  "page": "classic",
+  "nameAr": "سليب أون هافان",
+  "nameEn": "Tan Slip-on",
+  "color": "هافان",
+  "img": "k-tan.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c2",
+  "page": "classic",
+  "nameAr": "سليب أون أسود",
+  "nameEn": "Black Slip-on",
+  "color": "أسود",
+  "img": "k-black.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c3",
+  "page": "classic",
+  "nameAr": "ديربي أسود بسويد",
+  "nameEn": "Suede Panel Derby",
+  "color": "أسود × سويد",
+  "img": "k-derby.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c4",
+  "page": "classic",
+  "nameAr": "ديربي بنعل تقيل",
+  "nameEn": "Chunky Derby",
+  "color": "أسود",
+  "img": "o-derby.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c5",
+  "page": "classic",
+  "nameAr": "لوفر لاكيه بنعل تقيل",
+  "nameEn": "Patent Chunky Loafer",
+  "color": "أسود لامع",
+  "img": "o-loaf1.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c6",
+  "page": "classic",
+  "nameAr": "لوفر بإبزيم معدن",
+  "nameEn": "Buckle Chunky Loafer",
+  "color": "أسود لامع",
+  "img": "o-loaf2.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c7",
+  "page": "classic",
+  "nameAr": "بوت شلسي بنعل تقيل",
+  "nameEn": "Chunky Chelsea Boot",
+  "color": "أسود",
+  "img": "o-boot.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "c8",
+  "page": "classic",
+  "nameAr": "بوت بسوستة وسويد",
+  "nameEn": "Zip Suede Boot",
+  "color": "أسود × سويد",
+  "img": "o-boot-zip.jpg",
+  "price": 1199,
+  "oldPrice": 1399,
+  "stock": 30,
+  "kind": "S",
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
+  "id": "a1",
+  "page": "accessories",
+  "nameAr": "ورنيش جلد",
+  "nameEn": "Leather Polish",
+  "color": "هافان",
+  "img": "p-acc.jpg",
+  "price": 120,
+  "oldPrice": 0,
+  "stock": 50,
+  "kind": "A",
+  "sizes": [],
+  "active": true
+ },
+ {
+  "id": "a2",
+  "page": "accessories",
+  "nameAr": "رباط جلد",
+  "nameEn": "Waxed Laces",
+  "color": "بني",
+  "img": "p-acc.jpg",
+  "price": 90,
+  "oldPrice": 0,
+  "stock": 50,
+  "kind": "A",
+  "sizes": [],
+  "active": true
+ },
+ {
+  "id": "a3",
+  "page": "accessories",
+  "nameAr": "فرشة وفرد جلد",
+  "nameEn": "Brush & Insoles",
+  "color": "أرز طبيعي",
+  "img": "p-acc.jpg",
+  "price": 150,
+  "oldPrice": 0,
+  "stock": 50,
+  "kind": "A",
+  "sizes": [],
+  "active": true
+ }
+]

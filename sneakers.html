@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سنيكرز أبيض | RIMAL رمال</title><meta name="description" content="RIMAL رمال: أحذية جلد طبيعي 100% بتصميم مصري. الدفع عند الاستلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css"></head><body>
+<div class="bar">جلد طبيعي 100% · الدفع عند الاستلام · توصيل لكل المحافظات</div>
+<header><a class="logo" href="index.html" aria-label="RIMAL رمال"><img src="logo.png" alt="RIMAL رمال"></a><nav><a href="index.html">الرئيسية</a><a href="classic.html">كلاسيك</a><a href="sneakers.html" class=on>سنيكرز</a><a href="accessories.html">اكسسوارات</a></nav>
+<button class="cartbtn" onclick="openCart()" aria-label="السلة">السلة <b id="cc">0</b></button></header>
+<div class="batch"><span>الدفعة الأولى: 30 جوز بس</span><div class="meter"><i id="bm"></i></div><b id="bl">متبقي 30 من 30</b></div><section class="phead"><span class="eyebrow">RIMAL COLLECTION</span><h1>سنيكرز أبيض</h1><p>جلد أبيض ناعم بخط نضيف. أسهل جوز تلبسه كل يوم.</p></section><main class="grid"><div class="soonbox"><h3>السنيكرز الأبيض قريبا</h3><p>بنجهز أول موديل. سيب رقمك ونبلغك أول ما ينزل.</p><button class="go" onclick="openNotify('سنيكرز أبيض')">ابلغني لما ينزل</button></div></main><footer><div><div class="logo big"><img src="logo.png" alt="RIMAL رمال"></div><p>أحذية جلد طبيعي بتصميم مصري. مصنوعة عشان تعيش معاك.</p></div>
+<div><h4>تسوق</h4><a href="classic.html">كلاسيك</a><a href="sneakers.html">سنيكرز</a><a href="accessories.html">اكسسوارات</a></div>
+<div><h4>تواصل</h4><a href="https://wa.me/201105826288">واتساب</a><a href="#">انستجرام @rimal</a><p>الدفع عند الاستلام · استبدال خلال 14 يوم</p></div>
+<small class="cp">© 2026 RIMAL. جميع الحقوق محفوظة.</small></footer>
+<div id="nt" class="modal"><form id="nf" onsubmit="return notify(event)"><div class="ch"><h3>نبلغك أول ما ينزل</h3><button type="button" onclick="closeAll()">✕</button></div><p class="note" id="nm"></p>
+<input name="n" placeholder="الاسم" required><input name="p" type="tel" inputmode="tel" pattern="01[0-9]{9}" placeholder="رقم الموبايل (01xxxxxxxxx)" required><button class="go" type="submit">ابلغني</button></form></div>
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<aside id="cart"><div class="ch"><h3>سلتك</h3><button onclick="closeAll()">✕</button></div><div id="items"></div>
+<div class="tot"><span>الإجمالي (شامل الشحن)</span><b id="tot">0 ج.م</b></div><button class="go" onclick="openCheckout()">إتمام الطلب · الدفع عند الاستلام</button></aside>
+<div id="co" class="modal"><form id="f" onsubmit="return place(event)"><div class="ch"><h3>بيانات التوصيل</h3><button type="button" onclick="closeAll()">✕</button></div>
+<input name="n" placeholder="الاسم بالكامل" required><input name="p" type="tel" inputmode="tel" pattern="01[0-9]{9}" placeholder="رقم الموبايل (01xxxxxxxxx)" required>
+<select name="g" required><option value="">المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>باقي المحافظات</option></select>
+<textarea name="a" rows="2" placeholder="العنوان بالتفصيل" required></textarea>
+<div class="note">الدفع كاش للمندوب عند الاستلام. هنكلمك لتأكيد الطلب.</div><button class="go" type="submit">تأكيد الطلب</button></form>
+<div id="ok" hidden><h3>تم استلام طلبك ✓</h3><p>هنتواصل معاك خلال ساعات لتأكيد الطلب. شكرا لاختيارك RIMAL.</p><button class="go" onclick="location.reload()">رجوع للتسوق</button></div></div>
+<script>const WA="201105826288";</script><script src="app.js"></script><script type="module" src="fb.js"></script></body></html>
