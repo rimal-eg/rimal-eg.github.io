@@ -208,6 +208,26 @@
   "active": true
  },
  {
+  "id": "s3",
+  "page": "sneakers",
+  "nameAr": "سنيكرز أسود كلاسيك",
+  "nameEn": "Classic Black Sneaker",
+  "color": "أسود",
+  "img": "w5.jpg",
+  "price": 649,
+  "oldPrice": 749,
+  "stock": 30,
+  "kind": "W",
+  "sizes": [
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
   "id": "a1",
   "page": "accessories",
   "nameAr": "ورنيش جلد",
