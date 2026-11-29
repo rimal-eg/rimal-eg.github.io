@@ -228,6 +228,26 @@
   "active": true
  },
  {
+  "id": "s4",
+  "page": "sneakers",
+  "nameAr": "سنيكرز أبيض سبورت",
+  "nameEn": "White Sport Sneaker",
+  "color": "أبيض · جلد صناعي",
+  "img": "w7.jpg",
+  "price": 649,
+  "oldPrice": 749,
+  "stock": 30,
+  "kind": "W",
+  "sizes": [
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "active": true
+ },
+ {
   "id": "a1",
   "page": "accessories",
   "nameAr": "ورنيش جلد",
